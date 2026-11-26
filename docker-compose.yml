@@ -1,0 +1,9 @@
+# Local PostgreSQL with the database name "crm".  Start: docker compose up -d
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres, POSTGRES_DB: crm }
+    ports: ["5432:5432"]
+    volumes: [crm_pg:/var/lib/postgresql/data]
+volumes:
+  crm_pg:

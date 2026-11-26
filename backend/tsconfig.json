@@ -1,0 +1,24 @@
+// {
+//   "compilerOptions": {
+//     "target": "ES2022", "module": "CommonJS", "moduleResolution": "Node",
+//     "outDir": "dist", "rootDir": ".", "strict": true, "esModuleInterop": true,
+//     "skipLibCheck": true, "resolveJsonModule": true, "types": ["node"]
+//   },
+//   "include": ["src", "prisma/seed.ts", "tests", "vitest.config.ts"]
+// }
+
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "outDir": "dist",
+    "rootDir": ".",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": ["node"]
+  },
+  "include": ["src", "prisma/seed.ts", "tests", "vitest.config.ts"]
+}
