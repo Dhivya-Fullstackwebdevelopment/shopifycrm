@@ -18,7 +18,9 @@ export default function AIInsights() {
   const [sq, setSq] = useState(''); const end = useRef<HTMLDivElement>(null);
   const chat = useMutation({ mutationFn: (m: string) => aiService.chat(m, cid), onSuccess: (r) => { setCid(r.conversationId); setMsgs((x) => [...x, { role: 'assistant', text: r.answer, fallback: !r.ai, tools: r.toolsUsed }]); }, onError: (e) => setMsgs((x) => [...x, { role: 'assistant', text: errMsg(e), fallback: true }]) });
   const search = useMutation({ mutationFn: (q: string) => aiService.search(q) });
-  useEffect(() => end.current?.scrollIntoView({ behavior: 'smooth' }), [msgs, chat.isPending]);
+  useEffect(() => {
+    end.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [msgs, chat.isPending]);
   const ask = (m: string) => { if (!m.trim() || chat.isPending) return; setMsgs((x) => [...x, { role: 'user', text: m }]); setText(''); chat.mutate(m); };
   const m = insights.data?.metrics;
 
