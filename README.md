@@ -1,4 +1,4 @@
-# Ledgerline – AI-powered Shopify Order Management CRM
+# OrderSync – AI-powered Shopify Order Management CRM
 
 React + Vite + TypeScript + Tailwind frontend, Node/Express/TypeScript + Prisma backend, PostgreSQL (database name **`crm`**), OpenAI for the assistant.
 It integrates with the Shopify Admin API (orders, products, webhooks), supports CSV/XLSX bulk import, bulk delete with a recycle bin, role-based access, and a demo mode that works with no Shopify store.
@@ -7,13 +7,10 @@ It integrates with the Shopify Admin API (orders, products, webhooks), supports 
 
 ## 1. Quick start (local)
 
-Prerequisites: Node 20+, Docker (or any PostgreSQL 14+).
 
-```bash
-docker compose up -d                       # PostgreSQL, database "crm" on :5432
+database "crm" on :5432
 
 cd backend
-cp .env.example .env                       # edit secrets
 npm install                                # also runs prisma generate
 npx prisma migrate deploy                  # applies prisma/migrations
 npm run seed                               # users + demo data
